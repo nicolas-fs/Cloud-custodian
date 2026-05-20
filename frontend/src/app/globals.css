@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   CloudCustodian - Estilos globales
+   Tema oscuro tipo "data center / terminal"
+   ============================================================ */
+
+:root {
+  --color-bg:        #0a0f1e;
+  --color-card:      #0f1629;
+  --color-border:    #1a2744;
+  --color-muted:     #1e2d4a;
+  --color-accent:    #00ff88;
+  --color-blue:      #0ea5e9;
+  --color-yellow:    #fbbf24;
+  --color-red:       #f87171;
+  --color-text:      #e2e8f0;
+  --color-muted-txt: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-muted); }
+
+/* Patrón de grid de fondo */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Efecto de brillo en bordes */
+.border-glow {
+  border: 1px solid rgba(0, 255, 136, 0.3);
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.1), inset 0 0 20px rgba(0, 255, 136, 0.02);
+}
+
+/* Card base */
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+/* Badge de estado */
+.badge-green  { @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-green-950 text-green-400 border border-green-900; }
+.badge-yellow { @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-yellow-950 text-yellow-400 border border-yellow-900; }
+.badge-red    { @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-red-950 text-red-400 border border-red-900; }
+.badge-blue   { @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-sky-950 text-sky-400 border border-sky-900; }
+
+/* Input base */
+.input-base {
+  @apply w-full bg-surface-muted border border-surface-border rounded-lg px-4 py-2.5 text-sm
+         text-white placeholder-slate-500 outline-none transition-all duration-200
+         focus:border-accent-green focus:ring-1 focus:ring-accent-green/30;
+}
+
+/* Botón primario */
+.btn-primary {
+  @apply flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg font-semibold text-sm
+         bg-accent-green text-surface transition-all duration-200 cursor-pointer
+         hover:bg-green-400 hover:shadow-glow-green active:scale-95
+         disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-accent-green;
+}
+
+/* Botón secundario */
+.btn-secondary {
+  @apply flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg font-semibold text-sm
+         bg-transparent border border-surface-border text-slate-300 transition-all duration-200
+         hover:border-accent-green hover:text-white active:scale-95
+         disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+/* Animación de scan line */
+@keyframes scanLine {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.6; }
+  100% { transform: translateY(1000%); opacity: 0; }
+}
+
+.scan-effect::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  animation: scanLine 3s linear infinite;
+}
+
+/* Gradiente de texto */
+.text-gradient {
+  background: linear-gradient(135deg, #00ff88, #0ea5e9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
